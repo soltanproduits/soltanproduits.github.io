@@ -172,6 +172,8 @@ html,body{touch-action:manipulation}
 .forwho span{border:1px solid var(--gold2);color:var(--text);border-radius:30px;padding:8px 18px;font-size:15px}
 .detail h3.sub2{text-align:center;font-size:22px;margin:0 0 14px}
 @media(max-width:820px){.spec{grid-template-columns:minmax(0,1fr);gap:2px;text-align:center}.howto{grid-template-columns:minmax(0,1fr)}}
+#reviewList{grid-template-columns:repeat(2,minmax(0,1fr))}#reviewList .card{text-align:right}#reviewList p{color:var(--text);font-size:16px;line-height:1.8}#reviewList .stars{font-size:20px}
+@media(max-width:820px){#reviewList{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <!-- ===== Facebook Pixel ===== ضع رقم البيكسل ديالك هنا -->
@@ -294,7 +296,7 @@ html,body{touch-action:manipulation}
 
 <!-- ===== آراء الزبونات =====
      القسم كيبان غير ملي تزيدي آراء حقيقية فـ REVIEWS لتحت فالسكريبت -->
-<section id="reviews" hidden>
+<section class="alt" id="reviews" hidden>
   <div class="wrap">
     <h2>آراء <span class="g">زبوناتنا</span></h2>
     <p class="sub">شنو قالو اللي جربوها</p>
@@ -405,6 +407,10 @@ html,body{touch-action:manipulation}
   // ===== آراء الزبونات الحقيقية =====
   // زيدي كل رأي بهاد الشكل: { name: "الاسم", city: "المدينة", text: "التعليق" },
   const REVIEWS = [
+    { name: "نادية", city: "أكادير", stars: 4, text: "عمليّة بزاف فالطريق وفي الصباح ملي كيكون الضو ناقص. الإضاءة مناسبة وما كتعطيش فرق كبير في الألوان، وجمعات ليا كلشي فبلاصة وحدة." },
+    { name: "شيماء", city: "فاس", stars: 5, text: "عجبني التقسيم الداخلي حيت كتحرك على حساب الحجم ديال المنتجات، والفرشات بقاو فبلاصتهم بلا ما يتوسخو." },
+    { name: "سارة", city: "الدار البيضاء", stars: 5, text: "خديتها للسفر وارتاحيت حيت الغطاء قاصح وما كاينش خوف على البودرة والقراعي، والشحن بـ USB ساهل." },
+    { name: "مريم", city: "مكناس", stars: 5, text: "التواصل كان سريع وملي وصلت الحقيبة كانت مطابقة للوصف، والدفع عند الاستلام خلاني نطلب بكل أريحية." },
   ];
 
   const IMGS = ['p1.webp','p3.webp','dim.webp','p2.webp','charge.webp','port.webp'];
@@ -430,7 +436,7 @@ html,body{touch-action:manipulation}
 
   if (REVIEWS.length) {
     const esc = s => String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    document.getElementById('reviewList').innerHTML = REVIEWS.map(r=>`<div class="card review"><div class="stars">★★★★★</div><p>${esc(r.text)}</p><div class="who">${esc(r.name)} — ${esc(r.city)}</div></div>`).join('');
+    document.getElementById('reviewList').innerHTML = REVIEWS.map(r=>`<div class="card review"><div class="stars">${"★".repeat(r.stars||5)}<span style="color:#3d2a31">${"★".repeat(5-(r.stars||5))}</span></div><p>“${esc(r.text)}”</p><div class="who">${esc(r.name)} — ${esc(r.city)}</div></div>`).join('');
     document.getElementById('reviews').hidden = false;
   }
 
